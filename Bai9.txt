@@ -1,0 +1,75 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random rd = new Random();
+
+        List<Integer> temp = new ArrayList<>();
+        for (int i = 1; i <= 8; i++) {
+            temp.add(i);
+            temp.add(i);
+        }
+
+        List<Integer> list = new ArrayList<>();
+        while (!temp.isEmpty()) {
+            int randomIndex = rd.nextInt(temp.size());
+            list.add(temp.remove(randomIndex));
+        }
+
+        while (!list.isEmpty()) {
+            System.out.println("Danh sách hiện tại (" + list.size() + " phần tử):");
+            System.out.print("Bài che: ");
+            for (int i = 0; i < list.size(); i++) {
+                System.out.print(" x ");
+            }
+            System.out.println();
+
+            System.out.print("Vị trí:  ");
+            for (int i = 0; i < list.size(); i++) {
+                System.out.print(" " + i + " ");
+            }
+            System.out.println();
+
+            try {
+                System.out.print("Nhập vị trí thứ nhất (0 đến " + (list.size() - 1) + "): ");
+                int posi1 = sc.nextInt();
+
+                System.out.print("Nhập vị trí thứ hai (0 đến " + (list.size() - 1) + "): ");
+                int posi2 = sc.nextInt();
+
+                if (posi1 < 0 || posi1 >= list.size() || posi2 < 0 || posi2 >= list.size() || posi1 == posi2) {
+                    System.out.println("Không có bài, hãy nhập lại");
+                    continue;
+                }
+
+                int value1 = list.get(posi1);
+                int value2 = list.get(posi2);
+
+                if (value1 == value2) {
+                    System.out.println("Chính xác");
+
+                    if (posi1 > posi2) {
+                        list.remove(posi1);
+                        list.remove(posi2);
+                    } else {
+                        list.remove(posi2);
+                        list.remove(posi1);
+                    }
+                } else {
+                    System.out.println("Không trùng");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Không có bài, hãy nhập lại");
+                sc.nextLine();
+            }
+        }
+        System.out.println("Trò chơi kết thúc");
+
+        sc.close();
+    }
+}
